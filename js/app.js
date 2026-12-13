@@ -1,6 +1,6 @@
-import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=5';
-import { buildScene, RULESETS } from './grow.js?v=5';
-import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=5';
+import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=6';
+import { buildScene, RULESETS } from './grow.js?v=6';
+import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('stage');
@@ -67,7 +67,7 @@ function renderChain() {
     b.dataset.i = i;
     b.title = s.skip ? `${s.title.toLowerCase()} · not in this garden` : `jump to ${s.title.toLowerCase()}`;
     b.disabled = s.skip;
-    b.innerHTML = `<span class="badge-ring">${String(i + 1).padStart(2, '0')}</span><span class="badge-name">${s.title.toLowerCase()}</span>`;
+    b.innerHTML = `<span class="badge-ring"><svg aria-hidden="true"><use href="#s-${s.key}"/></svg>${String(i + 1).padStart(2, '0')}</span><span class="badge-name">${s.title.toLowerCase()}</span>`;
     b.addEventListener('click', () => { state.T = state.tl.starts[i] + 0.01; state.stage = -1; });
     chain.appendChild(b);
   });
@@ -112,6 +112,8 @@ function renderGenome(sc) {
   ];
   $('genome').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt>${v}`).join('');
   $('lsIter').textContent = sc.genome.iterations;
+  const stamp = document.getElementById('stampText');
+  if (stamp) stamp.textContent = `${g.name.toUpperCase()} · SEED ${g.seedHex} · `;
   $('lsRule').textContent = `X → ${sc.lsys.ruleset.main}`;
   $('lsSteps').innerHTML = sc.lsys.steps.map((s) => `<li>${esc(s)}</li>`).join('');
 }
@@ -145,7 +147,7 @@ function togglePause() {
   const b = $('pauseBtn');
   b.setAttribute('aria-pressed', String(state.paused));
   b.querySelector('use').setAttribute('href', state.paused ? '#i-play' : '#i-pause');
-  b.querySelector('span').textContent = state.paused ? 'Play' : 'Pause';
+  b.querySelector('.cut-in > span').textContent = state.paused ? 'Play' : 'Pause';
 }
 
 let toastTimer;
@@ -228,14 +230,14 @@ $('recBtn').addEventListener('click', () => {
   rec.start(500);
   state.recording = rec;
   $('recBtn').classList.add('busy');
-  $('recBtn').querySelector('span').textContent = 'Stop';
+  $('recBtn').querySelector('.cut-in > span').textContent = 'Stop';
   toast('Recording the whole growth');
 });
 function stopRecording() {
   const rec = state.recording;
   state.recording = null;
   $('recBtn').classList.remove('busy');
-  $('recBtn').querySelector('span').textContent = 'Record';
+  $('recBtn').querySelector('.cut-in > span').textContent = 'Record';
   if (rec && rec.state !== 'inactive') rec.stop();
 }
 

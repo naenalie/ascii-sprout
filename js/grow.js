@@ -6,18 +6,18 @@
 // particle stores where it sits, which way its surface faces (for
 // light), which glyph family it uses, its colour and when it is born.
 
-import { makeRng } from './rng.js?v=5';
+import { makeRng } from './rng.js?v=6';
 
 export const COLORS = {
-  cream: '#f6ead0',
-  yellow: '#e5a300',
-  orange: '#ee7302',
-  red: '#d8231f', // tomato red, lifted a touch so it reads on the dark screen
-  lettuce: '#a6af32',
-  bean: '#7f9a35', // green beans, lifted for the same reason
-  blue: '#8592ec', // blue crate, lightened: rain, water, night blooms
-  bark: '#b0561b',
-  stone: '#d9c391',
+  cream: '#fcf6e4',
+  yellow: '#f6d54b', // butter sun, warmer so it reads on dark green
+  orange: '#ef6b2a',
+  red: '#f28a9e', // pink: blooms, love, the rock's warm side
+  lettuce: '#d9e46a', // lime
+  bean: '#9cbf48', // leaf green, lifted for the dark screen
+  blue: '#a6b1dc', // periwinkle: rain, water, night blooms
+  bark: '#c47a4c',
+  stone: '#f4c3b8', // pinkish clay
 };
 export const COLOR_IDS = Object.keys(COLORS);
 const CI = Object.fromEntries(COLOR_IDS.map((k, i) => [k, i]));

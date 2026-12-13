@@ -4,9 +4,9 @@
 // it with a fixed lamp and pick a glyph from its family's ramp by how
 // bright it is. The grid is then painted to a canvas, or read as text.
 
-import { COLORS, COLOR_IDS, KINDS, ANIM } from './grow.js?v=5';
+import { COLORS, COLOR_IDS, KINDS, ANIM } from './grow.js?v=6';
 
-export const BG = '#121436';
+export const BG = '#10261a';
 const LEVELS = [0.42, 0.6, 0.78, 0.92, 1.0]; // mix with background
 const FLASH = COLOR_IDS.length; // extra colour slot for newborn glyphs
 const NLEV = LEVELS.length;
