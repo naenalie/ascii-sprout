@@ -6,7 +6,7 @@
 // particle stores where it sits, which way its surface faces (for
 // light), which glyph family it uses, its colour and when it is born.
 
-import { makeRng } from './rng.js?v=8';
+import { makeRng } from './rng.js?v=9';
 
 export const COLORS = {
   cream: '#fcf6e4',

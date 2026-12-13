@@ -3,7 +3,7 @@
 // hand-written lexicon plus the hash of the text. Every word that
 // changed something is reported back so the page can show its work.
 
-import { hashString, makeRng } from './rng.js?v=8';
+import { hashString, makeRng } from './rng.js?v=9';
 
 // category -> stems. A word matches a stem if it contains it
 // (stems of 4+ letters) or starts with it (shorter stems).

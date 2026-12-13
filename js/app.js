@@ -1,6 +1,6 @@
-import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=8';
-import { buildScene, RULESETS } from './grow.js?v=8';
-import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=8';
+import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=9';
+import { buildScene, RULESETS } from './grow.js?v=9';
+import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('stage');
@@ -265,6 +265,7 @@ canvas.addEventListener('keydown', (e) => {
 
 window.addEventListener('hashchange', () => {
   const t = decodeURIComponent(location.hash.slice(1));
+  if (t === 'how') return; // the page's own anchor, not a sentence
   if (t && (!state.scene || t !== state.scene.genome.text)) { $('seedText').value = t; grow(t, { push: false }); }
 });
 
@@ -277,6 +278,7 @@ new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(l
   layout();
   let first = '';
   try { first = decodeURIComponent(location.hash.slice(1)); } catch { first = ''; }
+  if (first === 'how') first = '';
   if (!first) first = SAMPLE_SENTENCES[Math.floor(Math.random() * SAMPLE_SENTENCES.length)];
   $('seedText').value = first;
   grow(first);
