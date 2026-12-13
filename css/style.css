@@ -363,14 +363,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
   background: var(--butter);
   border-radius: 40px;
 }
-.collage { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px; margin: 0 0 30px; font-family: var(--display); font-weight: 400; line-height: 1; }
-.collage span { display: inline-block; font-size: 64px; padding: 0 6px; -webkit-text-stroke: 2px var(--forest); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--forest); }
-.collage span.gap { width: 18px; padding: 0; }
-.collage span:nth-child(5n+1) { color: var(--leaf); transform: rotate(-8deg); }
-.collage span:nth-child(5n+2) { color: var(--pink); transform: rotate(6deg) translateY(-6px); font-size: 72px; }
-.collage span:nth-child(5n+3) { color: var(--orange); transform: rotate(-3deg); }
-.collage span:nth-child(5n+4) { color: var(--lime); transform: rotate(9deg) translateY(4px); font-size: 58px; }
-.collage span:nth-child(5n) { color: var(--olive); transform: rotate(-5deg) translateY(-3px); font-size: 70px; }
+.collage { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 28px; margin: 0 0 30px; font-family: var(--display); font-weight: 400; line-height: 1; }
+.collage .wd { display: inline-flex; align-items: flex-end; gap: 2px; white-space: nowrap; }
+.collage .wd span { display: inline-block; font-size: 64px; padding: 0 6px; -webkit-text-stroke: 2px var(--forest); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--forest); }
+.collage .wd span:nth-child(5n+1) { color: var(--leaf); transform: rotate(-8deg); }
+.collage .wd span:nth-child(5n+2) { color: var(--pink); transform: rotate(6deg) translateY(-6px); font-size: 72px; }
+.collage .wd span:nth-child(5n+3) { color: var(--orange); transform: rotate(-3deg); }
+.collage .wd span:nth-child(5n+4) { color: var(--lime); transform: rotate(9deg) translateY(4px); font-size: 58px; }
+.collage .wd span:nth-child(5n) { color: var(--olive); transform: rotate(-5deg) translateY(-3px); font-size: 70px; }
 .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .card { position: relative; background: var(--cream); padding: 16px 16px 20px; }
 .card:nth-child(1) { transform: rotate(-1.5deg); }
@@ -380,12 +380,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
 .card-art.a-pink { background: var(--pink); }
 .card-art.a-lime { background: var(--lime); }
 .card-art.a-forest { background: var(--forest); color: var(--lime); }
-.card-art code { font-family: var(--mono); font-weight: 700; font-size: 17px; }
+.card-art code { font-family: var(--mono); font-weight: 700; font-size: 17px; background: none; padding: 0; }
 .word-big { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--butter); -webkit-text-stroke: 2px var(--forest); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--forest); }
 .arrow { font-family: var(--label); font-size: 20px; color: var(--forest); }
 .card h3 { margin: 0 0 6px; font-family: var(--label); font-weight: 400; font-size: 24px; letter-spacing: .3px; }
 .card p { margin: 0; font-size: 16px; }
-.card code { font-family: var(--mono); font-size: 14px; background: var(--butter); padding: 0 4px; }
+.card p code { font-family: var(--mono); font-size: 14px; background: var(--butter); padding: 0 4px; }
 .word { font-family: var(--label); background: var(--pink-soft); padding: 0 6px; letter-spacing: .3px; }
 
 /* ---------- footer ---------- */
@@ -443,7 +443,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
   .dock { justify-content: center; }
   .cut-in { min-width: 92px; height: 76px; font-size: 15px; }
   .chunky { font-size: 40px; }
-  .collage span { font-size: 46px !important; }
+  .collage .wd span { font-size: clamp(26px, 8.2vw, 38px) !important; padding: 0 2px; }
   .how { padding: 28px 20px 30px; }
   .wm { right: 10px; bottom: 10px; padding: 3px 10px 3px 4px; }
   .wm-koala { width: 32px; height: 32px; }

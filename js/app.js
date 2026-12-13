@@ -1,6 +1,6 @@
-import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=7';
-import { buildScene, RULESETS } from './grow.js?v=7';
-import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=7';
+import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=8';
+import { buildScene, RULESETS } from './grow.js?v=8';
+import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('stage');
