@@ -2,7 +2,7 @@
 
 Type a sentence and watch it grow, stage by stage, into a rotating 3D island made of letters.
 
-**Live:** https://naenalie.github.io/ascii-sprout/
+**Live:** https://naenalie.github.io/ascii-sprout/ (the site itself is in Bahasa Indonesia)
 
 ![A floating ASCII island with a tree, grown from a sentence](docs/screenshot.png)
 
