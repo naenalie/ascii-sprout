@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprout.txt · a sentence grows into an ASCII island</title>
+<meta name="description" content="Type a sentence and watch it grow, stage by stage, into a rotating 3D ASCII island with a tree on it. Runs in your browser.">
+<meta name="theme-color" content="#c3cbf2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Patrick+Hand+SC&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121436'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' text-anchor='middle' fill='%23a6af32'%3E%26%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pencil" viewBox="0 0 32 32"><path d="M6 26l2-7L21 6l5 5-13 13-7 2z M18 9l5 5 M8 19l5 5"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 32 32"><path d="M16 28V15 M16 17c-1-6-6-8-11-7 0 5 5 8 11 7z M16 15c1-6 5-9 11-8 0 6-5 9-11 8z M8 28h16"/></symbol>
+    <symbol id="i-keep" viewBox="0 0 32 32"><path d="M6 6h17l3 3v17H6z M11 6v7h10V6 M10 26v-8h12v8"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 32 32"><path d="M11 8v16 M21 8v16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 32 32"><path d="M10 7l15 9-15 9z"/></symbol>
+    <symbol id="i-again" viewBox="0 0 32 32"><path d="M24 12a9 9 0 1 0 1 7 M25 5v7h-7"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 32 32"><path d="M5 10h6l2-3h6l2 3h6v15H5z M16 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 32 32"><path d="M6 8h20 M6 14h14 M6 20h20 M6 26h10"/></symbol>
+    <symbol id="i-film" viewBox="0 0 32 32"><path d="M5 9h16v14H5z M21 14l6-4v12l-6-4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 32 32"><path d="M13 19l6-6 M14 9l2-2a5 5 0 0 1 7 7l-2 2 M18 23l-2 2a5 5 0 0 1-7-7l2-2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 32 32"><path d="M16 9c-3-2-7-2-10-1v17c3-1 7-1 10 1 3-2 7-2 10-1V8c-3-1-7-1-10 1z M16 9v17"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 32 32"><path d="M6 6h20v20H6z"/><circle cx="11" cy="11" r="1.6"/><circle cx="21" cy="21" r="1.6"/><circle cx="16" cy="16" r="1.6"/></symbol>
+    <symbol id="cloud" viewBox="0 0 120 50"><path d="M14 44c-9 0-10-12-1-13 0-9 11-12 16-6 3-11 20-13 25-3 5-7 18-5 19 4 9-2 15 6 11 12 7 1 7 6 2 6z"/></symbol>
+    <symbol id="bush" viewBox="0 0 90 60"><path d="M4 58c-4-12 5-20 13-16 0-13 16-18 23-8 6-10 22-7 23 5 10-3 18 7 13 17 6 1 9 2 10 2z"/></symbol>
+    <symbol id="flower" viewBox="0 0 20 30"><path d="M10 29V14"/><circle cx="10" cy="9" r="3"/><path d="M10 6a3 3 0 1 1 0-1 M13 9a3 3 0 1 1 1 0 M10 12a3 3 0 1 1 0 1 M7 9a3 3 0 1 1-1 0"/></symbol>
+  </defs>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <svg class="cloud c1"><use href="#cloud"/></svg>
+  <svg class="cloud c2"><use href="#cloud"/></svg>
+  <svg class="cloud c3"><use href="#cloud"/></svg>
+</div>
+
+<header class="top">
+  <div class="tag brand">
+    <span class="tag-hole" aria-hidden="true"></span>
+    <span class="brand-name">Sprout.txt</span>
+  </div>
+  <div class="pouch" aria-live="polite">
+    <span class="pouch-flap" aria-hidden="true"></span>
+    <span id="pouchCount">1/9</span>
+  </div>
+  <nav class="top-links">
+    <a href="#how" class="icon-link" title="How it works"><svg><use href="#i-book"/></svg><span>How it works</span></a>
+    <a href="https://github.com/naenalie/ascii-sprout" class="icon-link" title="Source on GitHub"><svg viewBox="0 0 32 32"><path d="M12 26c-5 1-5-3-7-3 M20 28v-4c0-2-1-3-2-3 4 0 7-2 7-7 0-2-1-3-2-4 0-2 0-3-1-4-1 0-3 1-4 2-2-1-4-1-6 0-1-1-3-2-4-2-1 1-1 2-1 4-1 1-2 2-2 4 0 5 3 7 7 7-1 0-2 1-2 3v4"/></svg><span>Source</span></a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="paper plant-card" aria-labelledby="plantTitle">
+    <span class="pin" aria-hidden="true"></span>
+    <h1 id="plantTitle" class="hand-title">Plant a sentence</h1>
+    <span class="time-pill">about 25 seconds</span>
+    <label for="seedText" class="sr-only">Your sentence</label>
+    <textarea id="seedText" class="lined" rows="3" maxlength="240" spellcheck="false" placeholder="hujan pagi di jendela kamar"></textarea>
+    <ol class="three-steps">
+      <li><svg><use href="#i-pencil"/></svg><span>Type a line</span></li>
+      <li><svg><use href="#i-sprout"/></svg><span>Watch it grow</span></li>
+      <li><svg><use href="#i-keep"/></svg><span>Keep it</span></li>
+    </ol>
+    <button id="growBtn" class="btn-taped" type="button">Grow it</button>
+    <button id="randomBtn" class="btn-ticket" type="button"><svg><use href="#i-dice"/></svg>Surprise me</button>
+  </section>
+
+  <section class="plot-wrap" aria-label="The garden">
+    <div class="chain" id="stageChain" role="tablist" aria-label="Growth stages"></div>
+    <div class="plot">
+      <div class="fence" aria-hidden="true"></div>
+      <div class="screen" id="screen">
+        <canvas id="stage" aria-label="ASCII garden, rotating" tabindex="0"></canvas>
+        <div class="note caption" id="caption" aria-live="polite">
+          <span class="pin small" aria-hidden="true"></span>
+          <b id="captionTitle">Sky</b>
+          <span id="captionText">the sky shows up first</span>
+        </div>
+      </div>
+      <p class="hud" id="hud">drag to turn it</p>
+    </div>
+    <div class="dock" role="toolbar" aria-label="Garden controls">
+      <button class="tile tile-note" id="pauseBtn" type="button" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>Pause</span></button>
+      <button class="tile tile-tag" id="replayBtn" type="button"><svg><use href="#i-again"/></svg><span>Replay</span></button>
+      <button class="tile tile-card" id="pngBtn" type="button"><svg><use href="#i-photo"/></svg><span>Save PNG</span></button>
+      <button class="tile tile-note alt" id="txtBtn" type="button"><svg><use href="#i-text"/></svg><span>Copy text</span></button>
+      <button class="tile tile-card alt" id="recBtn" type="button"><svg><use href="#i-film"/></svg><span>Record</span></button>
+      <button class="tile tile-coin" id="linkBtn" type="button"><svg><use href="#i-link"/></svg><span>Link</span></button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="paper read-card" aria-labelledby="readTitle">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="readTitle" class="hand-title small">What I read</h2>
+    <ul class="readings" id="readings"></ul>
+    <h2 class="hand-title small">Its seed</h2>
+    <dl class="genome" id="genome"></dl>
+    <div class="tape-strip">
+      <p class="strip-label">L-system, rewritten <span id="lsIter">5</span> times</p>
+      <p class="rule" id="lsRule"></p>
+      <ol class="rewrites" id="lsSteps"></ol>
+    </div>
+  </section>
+</main>
+
+<section class="paper how" id="how" aria-labelledby="howTitle">
+  <span class="pin" aria-hidden="true"></span>
+  <h2 id="howTitle" class="hand-title">How it grows</h2>
+  <div class="how-grid">
+    <div>
+      <h3>1 · Reading</h3>
+      <p>Your sentence is hashed into a seed, so the same words always grow the same garden. A small list of Indonesian and English words then nudges the shape: <span class="word">hujan</span> brings rain, <span class="word">sedih</span> bends the branches down, <span class="word">laut</span> adds a waterfall, <span class="word">malam</span> turns the sky to night.</p>
+    </div>
+    <div>
+      <h3>2 · Growing</h3>
+      <p>The tree is a 3D L-system. A bud <code>X</code> is rewritten into branches a few times, then a turtle walks the string in space: <code>F</code> steps forward, <code>&amp;</code> tips down, <code>/</code> rolls. Gravity and sunlight bend each step. The rock, soil, leaves and fruit are sampled as clouds of points.</p>
+    </div>
+    <div>
+      <h3>3 · Drawing</h3>
+      <p>About 30,000 points are turned, projected with perspective and dropped into a grid of letters. The nearest point wins each cell, a lamp lights it, and its brightness picks the glyph, from <code>.</code> to <code>@</code>. Nothing leaves your browser.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="ground">
+  <svg class="bush b1"><use href="#bush"/></svg>
+  <svg class="bush b2"><use href="#bush"/></svg>
+  <svg class="flower f1"><use href="#flower"/></svg>
+  <svg class="flower f2"><use href="#flower"/></svg>
+  <svg class="flower f3"><use href="#flower"/></svg>
+  <p>Made by <a href="https://github.com/naenalie">naenalie</a> · MIT licence · plain JavaScript, no libraries</p>
+</footer>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

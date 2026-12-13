@@ -1,0 +1,9 @@
+{
+  "name": "ascii-sprout",
+  "version": "1.0.0",
+  "description": "Type a sentence, watch it grow into a rotating 3D ASCII island.",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "license": "MIT"
+}
