@@ -3,7 +3,7 @@
 // hand-written lexicon plus the hash of the text. Every word that
 // changed something is reported back so the page can show its work.
 
-import { hashString, makeRng } from './rng.js?v=4';
+import { hashString, makeRng } from './rng.js?v=5';
 
 // category -> stems. A word matches a stem if it contains it
 // (stems of 4+ letters) or starts with it (shorter stems).
@@ -17,7 +17,7 @@ export const LEXICON = {
   rain: ['hujan', 'gerimis', 'rain', 'badai', 'storm', 'basah', 'mendung', 'cloud', 'awan', 'petir', 'thunder'],
   wind: ['angin', 'wind', 'terbang', 'fly', 'bebas', 'free', 'breeze', 'sepoi'],
   night: ['malam', 'bulan', 'bintang', 'night', 'moon', 'star', 'gelap', 'tidur', 'mimpi', 'dream', 'dark', 'sleep', 'midnight'],
-  day: ['pagi', 'siang', 'matahari', 'sunny', 'sunshine', 'sunrise', 'morning', 'terang', 'cerah', 'panas', 'hari', 'day', 'bright'],
+  day: ['pagi', 'siang', 'matahari', 'sunny', 'sunshine', 'sunrise', 'morning', 'cerah', 'panas', 'hari', 'day'],
   dusk: ['senja', 'sore', 'sunset', 'dusk', 'jingga', 'petang', 'evening'],
   water: ['laut', 'pantai', 'sungai', 'air', 'sea', 'ocean', 'river', 'ombak', 'danau', 'lake', 'terjun', 'waterfall', 'wave', 'mandi', 'renang', 'swim'],
   flower: ['bunga', 'mekar', 'kembang', 'flower', 'bloom', 'mawar', 'rose', 'melati', 'anggrek', 'tulip', 'sakura', 'petal', 'kelopak'],
