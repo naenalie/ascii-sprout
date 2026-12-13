@@ -4,7 +4,7 @@
 // it with a fixed lamp and pick a glyph from its family's ramp by how
 // bright it is. The grid is then painted to a canvas, or read as text.
 
-import { COLORS, COLOR_IDS, KINDS, ANIM } from './grow.js';
+import { COLORS, COLOR_IDS, KINDS, ANIM } from './grow.js?v=2';
 
 export const BG = '#121436';
 const LEVELS = [0.42, 0.6, 0.78, 0.92, 1.0]; // mix with background
@@ -104,7 +104,7 @@ export function drawFrame(scene, tl, grid, view) {
   const W = cols * cw, H = rows * ch;
   const D = 6.2;
   const span = scene.height + 1.25;
-  const f = Math.min((H * 0.78 * D) / span, (W * 0.86 * D) / 3.1);
+  const f = Math.min((H * 0.9 * D) / span, (W * 0.92 * D) / 2.7);
   const cy0 = (scene.height - 0.95) / 2 + 0.05; // centre of the build vertically
   const cyw = Math.cos(yaw), syw = Math.sin(yaw);
   const cp = Math.cos(pitch), sp = Math.sin(pitch);

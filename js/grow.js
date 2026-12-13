@@ -6,7 +6,7 @@
 // particle stores where it sits, which way its surface faces (for
 // light), which glyph family it uses, its colour and when it is born.
 
-import { makeRng } from './rng.js';
+import { makeRng } from './rng.js?v=2';
 
 export const COLORS = {
   cream: '#f6ead0',
@@ -355,7 +355,7 @@ export function buildScene(g) {
     stars: [],
     drops: [],
     body: g.time === 'night' ? 'moon' : 'sun',
-    bodyPos: [rng.range(0.12, 0.3), rng.range(0.12, 0.22)],
+    bodyPos: [rng.range(0.78, 0.88), rng.range(0.13, 0.2)],
   };
   const nStars = g.time === 'night' ? 160 : g.time === 'dusk' ? 50 : 26;
   for (let i = 0; i < nStars; i++) {
