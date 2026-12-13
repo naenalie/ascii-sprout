@@ -389,10 +389,31 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
 .word { font-family: var(--label); background: var(--pink-soft); padding: 0 6px; letter-spacing: .3px; }
 
 /* ---------- footer ---------- */
-.foot { background: var(--forest); color: var(--cream); text-align: center; padding: 22px 20px 30px; }
+.foot { background: var(--forest); color: var(--cream); text-align: center; padding: 22px 20px 72px; }
 .foot .star-row { margin: 0 0 8px; }
 .foot p { margin: 0; font-weight: 600; }
 .foot a { color: var(--lime); }
+
+
+/* ---------- watermark: the koala sticker ---------- */
+.wm {
+  position: fixed; right: 18px; bottom: 16px; z-index: 50;
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 14px 5px 6px;
+  background: var(--butter); color: var(--forest);
+  text-decoration: none;
+  border-radius: 46% 54% 50% 50% / 58% 50% 50% 42%;
+  transform: rotate(-4deg);
+  filter: drop-shadow(2px 0 0 var(--forest)) drop-shadow(-2px 0 0 var(--forest)) drop-shadow(0 2px 0 var(--forest)) drop-shadow(0 -2px 0 var(--forest)) drop-shadow(3px 4px 0 var(--forest));
+  transition: transform .2s var(--ease);
+}
+.wm:hover { transform: rotate(3deg) scale(1.06); }
+.wm-koala { width: 40px; height: 40px; stroke: none; }
+.wm-koala .k-head, .wm-koala .k-ear { fill: #c9c7cf; }
+.wm-koala .k-ear-in { fill: var(--pink); }
+.wm-koala .k-nose, .wm-koala .k-eye { fill: var(--forest); }
+.wm-koala g { stroke: var(--forest); }
+.wm-name { font-family: var(--label); font-size: 18px; letter-spacing: .4px; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1000px) {
@@ -424,6 +445,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
   .chunky { font-size: 40px; }
   .collage span { font-size: 46px !important; }
   .how { padding: 28px 20px 30px; }
+  .wm { right: 10px; bottom: 10px; padding: 3px 10px 3px 4px; }
+  .wm-koala { width: 32px; height: 32px; }
+  .wm-name { font-size: 15px; }
+  .foot { padding-bottom: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

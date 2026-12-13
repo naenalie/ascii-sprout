@@ -6,7 +6,7 @@
 // particle stores where it sits, which way its surface faces (for
 // light), which glyph family it uses, its colour and when it is born.
 
-import { makeRng } from './rng.js?v=6';
+import { makeRng } from './rng.js?v=7';
 
 export const COLORS = {
   cream: '#fcf6e4',
@@ -42,15 +42,15 @@ const K = Object.fromEntries(KINDS.map((k, i) => [k.key, i]));
 export const ANIM = { none: 0, sway: 1, fall: 2, orbit: 3, drift: 4, flutter: 5 };
 
 export const STAGE_DEFS = [
-  { key: 'sky', title: 'SKY', dur: 2.2 },
-  { key: 'rock', title: 'ROCK', dur: 2.6 },
-  { key: 'ground', title: 'GROUND', dur: 2.2 },
-  { key: 'trunk', title: 'TRUNK', dur: 4.0 },
-  { key: 'leaves', title: 'LEAVES', dur: 3.2 },
-  { key: 'blooms', title: 'BLOOMS', dur: 2.4 },
-  { key: 'fruit', title: 'FRUIT', dur: 2.2 },
-  { key: 'visitors', title: 'VISITORS', dur: 2.4 },
-  { key: 'name', title: 'NAME', dur: 3.2 },
+  { key: 'sky', title: 'LANGIT', dur: 2.2 },
+  { key: 'rock', title: 'BATU', dur: 2.6 },
+  { key: 'ground', title: 'TANAH', dur: 2.2 },
+  { key: 'trunk', title: 'BATANG', dur: 4.0 },
+  { key: 'leaves', title: 'DAUN', dur: 3.2 },
+  { key: 'blooms', title: 'BUNGA', dur: 2.4 },
+  { key: 'fruit', title: 'BUAH', dur: 2.2 },
+  { key: 'visitors', title: 'TAMU', dur: 2.4 },
+  { key: 'name', title: 'NAMA', dur: 3.2 },
 ];
 const S = Object.fromEntries(STAGE_DEFS.map((s, i) => [s.key, i]));
 
@@ -371,15 +371,15 @@ export function buildScene(g) {
 
   const stages = STAGE_DEFS.map((d, i) => ({ ...d, index: i, count: count[i] }));
   const captions = {
-    sky: g.time === 'night' ? `a night sky · ${sky.stars.length} stars` : g.time === 'dusk' ? 'dusk comes first' : 'the sky shows up first',
-    rock: `a rock floats in · ${count[S.rock].toLocaleString('en')} glyphs`,
-    ground: pond ? 'soil, grass, and a little waterfall' : 'soil, then grass',
-    trunk: `the trunk climbs · ${segs.length.toLocaleString('en')} branch pieces`,
-    leaves: `leaves crowd in · ${tipsW.length} buds`,
-    blooms: `it blooms · ${nBloom} flowers`,
-    fruit: `fruit hangs · ${nFruit}`,
-    visitors: g.visitors === 'birds' ? `visitors · ${nVis} birds` : g.visitors === 'fireflies' ? `visitors · ${nVis} fireflies` : `visitors · ${nVis} butterflies`,
-    name: `meet ${g.name}`,
+    sky: g.time === 'night' ? `langit malam · ${sky.stars.length} bintang` : g.time === 'dusk' ? 'senja datang duluan' : 'langit muncul duluan',
+    rock: `batu melayang masuk · ${count[S.rock].toLocaleString('id')} huruf`,
+    ground: pond ? 'tanah, rumput, dan air terjun kecil' : 'tanah, lalu rumput',
+    trunk: `batang memanjat · ${segs.length.toLocaleString('id')} potong dahan`,
+    leaves: `daun berdatangan · ${tipsW.length} tunas`,
+    blooms: `mulai berbunga · ${nBloom} kuntum`,
+    fruit: `buah bergelantung · ${nFruit}`,
+    visitors: g.visitors === 'birds' ? `tamu · ${nVis} burung` : g.visitors === 'fireflies' ? `tamu · ${nVis} kunang-kunang` : `tamu · ${nVis} kupu-kupu`,
+    name: `kenalkan, ${g.name}`,
   };
   for (const s of stages) {
     s.caption = captions[s.key];

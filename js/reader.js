@@ -3,7 +3,7 @@
 // hand-written lexicon plus the hash of the text. Every word that
 // changed something is reported back so the page can show its work.
 
-import { hashString, makeRng } from './rng.js?v=6';
+import { hashString, makeRng } from './rng.js?v=7';
 
 // category -> stems. A word matches a stem if it contains it
 // (stems of 4+ letters) or starts with it (shorter stems).
@@ -32,25 +32,25 @@ export const LEXICON = {
 
 // What each category does, in words the page shows next to the word.
 export const EFFECT_LABEL = {
-  joy: 'more blossoms, branches reach up',
-  love: 'red and pink blooms',
-  sad: 'weeping branches',
-  angry: 'sharp, twisted limbs',
-  calm: 'a round, tidy crown',
-  rain: 'rain falls',
-  wind: 'wind leans the tree',
-  night: 'night sky, a moon',
-  day: 'a sun comes out',
-  dusk: 'dusk colours',
-  water: 'a waterfall spills off the rock',
-  flower: 'flowers',
-  fruit: 'fruit',
-  bird: 'birds circle',
-  butterfly: 'butterflies',
-  firefly: 'fireflies',
-  tall: 'taller tree',
-  small: 'smaller tree',
-  old: 'thick old trunk',
+  joy: 'lebih banyak bunga, dahan menjulang',
+  love: 'bunga merah muda',
+  sad: 'dahan menjuntai',
+  angry: 'dahan tajam dan berpilin',
+  calm: 'tajuk bulat dan rapi',
+  rain: 'hujan turun',
+  wind: 'angin memiringkan pohon',
+  night: 'langit malam dan bulan',
+  day: 'matahari muncul',
+  dusk: 'warna senja',
+  water: 'air terjun dari batu',
+  flower: 'bunga',
+  fruit: 'buah',
+  bird: 'burung berputar',
+  butterfly: 'kupu-kupu',
+  firefly: 'kunang-kunang',
+  tall: 'pohon lebih tinggi',
+  small: 'pohon lebih kecil',
+  old: 'batang tua yang tebal',
 };
 
 const STEMS = [];
@@ -163,7 +163,7 @@ export const SAMPLE_SENTENCES = [
   'aku rindu laut dan burung camar',
   'senja jingga, kopi manis, hati tenang',
   'malam ini bintang terang sekali!',
-  'a tiny tree that wants to touch the sky',
+  'pohon kecil yang ingin menyentuh langit',
   'kupu-kupu menari di kebun nenek',
   'capek tapi tetap tumbuh',
   'angin sore membawa bunga mawar',

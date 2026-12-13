@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprout.txt · a sentence grows into an ASCII island</title>
-<meta name="description" content="Type a sentence and watch it grow, stage by stage, into a rotating 3D ASCII island with a tree on it. Runs in your browser.">
+<title>Sprout.txt · kalimat yang tumbuh jadi pulau ASCII</title>
+<meta name="description" content="Ketik satu kalimat dan lihat kalimat itu tumbuh, tahap demi tahap, jadi pulau ASCII 3D yang berputar dengan pohon di atasnya. Berjalan di browsermu.">
 <meta name="theme-color" content="#f28a9e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lilita+One&family=Outfit:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 59,28 84,16 72,41 98,50 72,59 84,84 59,72 50,98 41,72 16,84 28,59 2,50 28,41 16,16 41,28' fill='%23f28a9e'/%3E%3Ctext x='50' y='64' font-family='monospace' font-weight='700' font-size='40' text-anchor='middle' fill='%231e4a2a'%3E%26%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -61,10 +61,10 @@
     <span class="logo" aria-label="Sprout.txt">Sprout<span class="dot">.txt</span></span>
   </div>
   <nav class="banner-links">
-    <a href="#how" class="hl hl-lime">How it grows</a>
-    <a href="https://github.com/naenalie/ascii-sprout" class="hl hl-butter">Source</a>
+    <a href="#how" class="hl hl-lime">Cara tumbuhnya</a>
+    <a href="https://github.com/naenalie/ascii-sprout" class="hl hl-butter">Kode</a>
   </nav>
-  <div class="counter" aria-live="polite" title="growth stage">
+  <div class="counter" aria-live="polite" title="tahap tumbuh">
     <svg aria-hidden="true"><use href="#star12"/></svg>
     <span id="pouchCount">1/9</span>
   </div>
@@ -81,48 +81,48 @@
 
 <main class="layout">
   <section class="panel plant-card" aria-labelledby="plantTitle">
-    <h1 id="plantTitle" class="chunky">Plant a<br>sentence</h1>
-    <p class="plant-sub">Any line, any language. Indonesian and English words change the weather.</p>
+    <h1 id="plantTitle" class="chunky">Tanam satu<br>kalimat</h1>
+    <p class="plant-sub">Kalimat apa saja. Kata dalam bahasa Indonesia atau Inggris bisa mengubah cuacanya.</p>
     <div class="bubble">
-      <label for="seedText" class="sr-only">Your sentence</label>
+      <label for="seedText" class="sr-only">Kalimatmu</label>
       <textarea id="seedText" rows="3" maxlength="240" spellcheck="false" placeholder="hujan pagi di jendela kamar"></textarea>
     </div>
     <ol class="steps">
-      <li><span class="sticker s-butter"><svg><use href="#i-pencil"/></svg></span><span>type a line</span></li>
-      <li><span class="sticker s-lime"><svg><use href="#i-sprout"/></svg></span><span>watch it grow</span></li>
-      <li><span class="sticker s-cream"><svg><use href="#i-keep"/></svg></span><span>keep it</span></li>
+      <li><span class="sticker s-butter"><svg><use href="#i-pencil"/></svg></span><span>ketik kalimat</span></li>
+      <li><span class="sticker s-lime"><svg><use href="#i-sprout"/></svg></span><span>lihat tumbuh</span></li>
+      <li><span class="sticker s-cream"><svg><use href="#i-keep"/></svg></span><span>simpan</span></li>
     </ol>
     <div class="plant-actions">
-      <button id="growBtn" class="btn-grow" type="button">Grow it.</button>
-      <button id="randomBtn" class="btn-surprise" type="button"><svg aria-hidden="true"><use href="#i-dice"/></svg>Surprise me</button>
+      <button id="growBtn" class="btn-grow" type="button">Tumbuhkan.</button>
+      <button id="randomBtn" class="btn-surprise" type="button"><svg aria-hidden="true"><use href="#i-dice"/></svg>Acak saja</button>
     </div>
   </section>
 
-  <section class="plot-wrap" aria-label="The garden">
-    <div class="chain" id="stageChain" role="tablist" aria-label="Growth stages"></div>
+  <section class="plot-wrap" aria-label="Kebun">
+    <div class="chain" id="stageChain" role="tablist" aria-label="Tahap tumbuh"></div>
     <div class="plot">
       <div class="screen" id="screen">
-        <canvas id="stage" aria-label="ASCII garden, rotating" tabindex="0"></canvas>
+        <canvas id="stage" aria-label="Kebun ASCII yang berputar" tabindex="0"></canvas>
         <div class="caption" id="caption" aria-live="polite">
-          <b id="captionTitle">sky</b>
-          <span id="captionText">the sky shows up first</span>
+          <b id="captionTitle">langit</b>
+          <span id="captionText">langit muncul duluan</span>
         </div>
       </div>
-      <p class="hud" id="hud">drag to turn it</p>
+      <p class="hud" id="hud">geser untuk memutar</p>
     </div>
-    <div class="dock" role="toolbar" aria-label="Garden controls">
-      <button class="cut c-pink" id="pauseBtn" type="button" aria-pressed="false"><span class="cut-in"><svg><use href="#i-pause"/></svg><span>Pause</span></span></button>
-      <button class="cut c-butter" id="replayBtn" type="button"><span class="cut-in"><svg><use href="#i-again"/></svg><span>Replay</span></span></button>
-      <button class="cut c-lime" id="pngBtn" type="button"><span class="cut-in"><svg><use href="#i-photo"/></svg><span>Save PNG</span></span></button>
-      <button class="cut c-cream" id="txtBtn" type="button"><span class="cut-in"><svg><use href="#i-text"/></svg><span>Copy text</span></span></button>
-      <button class="cut c-olive" id="recBtn" type="button"><span class="cut-in"><svg><use href="#i-film"/></svg><span>Record</span></span></button>
-      <button class="cut c-orange" id="linkBtn" type="button"><span class="cut-in"><svg><use href="#i-link"/></svg><span>Link</span></span></button>
+    <div class="dock" role="toolbar" aria-label="Kontrol kebun">
+      <button class="cut c-pink" id="pauseBtn" type="button" aria-pressed="false"><span class="cut-in"><svg><use href="#i-pause"/></svg><span>Jeda</span></span></button>
+      <button class="cut c-butter" id="replayBtn" type="button"><span class="cut-in"><svg><use href="#i-again"/></svg><span>Ulang</span></span></button>
+      <button class="cut c-lime" id="pngBtn" type="button"><span class="cut-in"><svg><use href="#i-photo"/></svg><span>Simpan PNG</span></span></button>
+      <button class="cut c-cream" id="txtBtn" type="button"><span class="cut-in"><svg><use href="#i-text"/></svg><span>Salin teks</span></span></button>
+      <button class="cut c-olive" id="recBtn" type="button"><span class="cut-in"><svg><use href="#i-film"/></svg><span>Rekam</span></span></button>
+      <button class="cut c-orange" id="linkBtn" type="button"><span class="cut-in"><svg><use href="#i-link"/></svg><span>Tautan</span></span></button>
     </div>
     <p class="toast" id="toast" role="status" aria-live="polite"></p>
   </section>
 
   <section class="panel read-card" aria-labelledby="readTitle">
-    <h2 id="readTitle" class="blocks"><span class="b1">What</span> <span class="b2">I read.</span></h2>
+    <h2 id="readTitle" class="blocks"><span class="b1">Yang</span> <span class="b2">kubaca.</span></h2>
     <ul class="readings" id="readings"></ul>
 
     <div class="seed-row">
@@ -130,18 +130,18 @@
         <defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
         <circle cx="100" cy="100" r="96" class="stamp-bg"/>
         <circle cx="100" cy="100" r="58" class="stamp-line"/>
-        <text class="stamp-text"><textPath href="#ring" id="stampText">SPROUT.TXT · GROWN FROM A SENTENCE ·</textPath></text>
+        <text class="stamp-text"><textPath href="#ring" id="stampText">SPROUT.TXT · TUMBUH DARI KALIMAT ·</textPath></text>
         <use href="#i-sprout" x="70" y="66" width="60" height="60" class="stamp-icon"/>
       </svg>
       <div>
-        <h2 class="blocks small"><span class="b2">Its seed</span></h2>
+        <h2 class="blocks small"><span class="b2">Benihnya</span></h2>
         <dl class="genome" id="genome"></dl>
       </div>
     </div>
 
     <div class="polaroid">
       <span class="tape" aria-hidden="true"></span>
-      <p class="strip-label">L-system, rewritten <span id="lsIter">5</span> times</p>
+      <p class="strip-label">L-system, ditulis ulang <span id="lsIter">5</span> kali</p>
       <p class="rule" id="lsRule"></p>
       <ol class="rewrites" id="lsSteps"></ol>
     </div>
@@ -149,31 +149,29 @@
 </main>
 
 <section class="how" id="how" aria-labelledby="howTitle">
-  <h2 id="howTitle" class="collage" aria-label="How it grows">
-    <span>h</span><span>o</span><span>w</span>
+  <h2 id="howTitle" class="collage" aria-label="Cara tumbuhnya">
+    <span>c</span><span>a</span><span>r</span><span>a</span>
     <span class="gap"></span>
-    <span>i</span><span>t</span>
-    <span class="gap"></span>
-    <span>g</span><span>r</span><span>o</span><span>w</span><span>s</span>
+    <span>t</span><span>u</span><span>m</span><span>b</span><span>u</span><span>h</span><span>n</span><span>y</span><span>a</span>
   </h2>
   <div class="how-grid">
     <article class="card">
       <span class="tape" aria-hidden="true"></span>
-      <div class="card-art a-pink"><span class="word-big">hujan</span><span class="arrow">→ rain</span></div>
-      <h3>1 · Reading</h3>
-      <p>Your sentence is hashed into a seed, so the same words always grow the same garden. A small list of Indonesian and English words then nudges the shape: <span class="word">hujan</span> brings rain, <span class="word">sedih</span> bends the branches down, <span class="word">laut</span> adds a waterfall, <span class="word">malam</span> turns the sky to night.</p>
+      <div class="card-art a-pink"><span class="word-big">hujan</span><span class="arrow">→ hujan turun</span></div>
+      <h3>1 · Membaca</h3>
+      <p>Kalimatmu diubah jadi angka benih lewat hash, jadi kata yang sama selalu menumbuhkan kebun yang sama. Lalu daftar kecil kata bahasa Indonesia dan Inggris mengubah bentuknya: <span class="word">hujan</span> menurunkan hujan, <span class="word">sedih</span> membuat dahan menjuntai, <span class="word">laut</span> menambah air terjun, <span class="word">malam</span> mengubah langit jadi malam.</p>
     </article>
     <article class="card">
       <span class="tape" aria-hidden="true"></span>
       <div class="card-art a-lime"><code>X → F[&amp;X]/[&amp;X]</code></div>
-      <h3>2 · Growing</h3>
-      <p>The tree is a 3D L-system. A bud <code>X</code> is rewritten into branches a few times, then a turtle walks the string in space: <code>F</code> steps forward, <code>&amp;</code> tips down, <code>/</code> rolls. Gravity and sunlight bend each step. The rock, soil, leaves and fruit are sampled as clouds of points.</p>
+      <h3>2 · Tumbuh</h3>
+      <p>Pohonnya adalah L-system 3D. Tunas <code>X</code> ditulis ulang jadi cabang beberapa kali, lalu sebuah "kura-kura" berjalan mengikuti tulisan itu di ruang 3D: <code>F</code> maju, <code>&amp;</code> menunduk, <code>/</code> berguling. Gravitasi dan cahaya matahari membengkokkan tiap langkah. Batu, tanah, daun dan buah dibuat sebagai awan titik.</p>
     </article>
     <article class="card">
       <span class="tape" aria-hidden="true"></span>
       <div class="card-art a-forest"><code>. : - = + * # % @</code></div>
-      <h3>3 · Drawing</h3>
-      <p>About 30,000 points are turned, projected with perspective and dropped into a grid of letters. The nearest point wins each cell, a lamp lights it, and its brightness picks the glyph, from <code>.</code> to <code>@</code>. Nothing leaves your browser.</p>
+      <h3>3 · Menggambar</h3>
+      <p>Sekitar 30.000 titik diputar, diproyeksikan dengan perspektif, lalu dijatuhkan ke kisi huruf. Titik terdekat mengisi tiap sel, sebuah lampu menyinarinya, dan terangnya menentukan hurufnya, dari <code>.</code> sampai <code>@</code>. Tidak ada data yang keluar dari browsermu.</p>
     </article>
   </div>
 </section>
@@ -184,9 +182,29 @@
     <svg class="s-butter"><use href="#star10"/></svg>
     <svg class="s-lime"><use href="#star6"/></svg>
   </div>
-  <p>Made by <a href="https://github.com/naenalie">naenalie</a> · MIT licence · plain JavaScript, no libraries</p>
+  <p>Dibuat oleh <a href="https://github.com/naenalie">naenalie</a> · lisensi MIT · JavaScript biasa, tanpa library</p>
 </footer>
 
-<script type="module" src="js/app.js?v=6"></script>
+<a class="wm" href="https://github.com/naenalie" aria-label="dibuat oleh naenalie">
+  <svg class="wm-koala" viewBox="0 0 64 64" aria-hidden="true">
+  <g stroke="#2b2b33" stroke-width="2.5" stroke-linejoin="round">
+    <circle class="k-ear" cx="13" cy="22" r="11" fill="#a9adb8"/>
+    <circle class="k-ear" cx="51" cy="22" r="11" fill="#a9adb8"/>
+    <circle class="k-ear-in" cx="14" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+    <circle class="k-ear-in" cx="50" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+    <ellipse class="k-head" cx="32" cy="36" rx="20" ry="18" fill="#c4c7d0"/>
+  </g>
+  <ellipse class="k-nose" cx="32" cy="38" rx="6" ry="7.5" fill="#2b2b33"/>
+  <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#ffffff" opacity=".7"/>
+  <circle class="k-eye" cx="22.5" cy="33" r="2.4" fill="#2b2b33"/>
+  <circle class="k-eye" cx="41.5" cy="33" r="2.4" fill="#2b2b33"/>
+  <ellipse class="k-cheek" cx="19" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+  <ellipse class="k-cheek" cx="45" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+  <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="#2b2b33" stroke-width="2" stroke-linecap="round"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozYzgxZjZhMy0xOWFiLTRkYzYtOWYwNi03NTgwMjRkMjllYmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaP+/+qaQhLARheDcuRdg4HsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3NTg0ZmVjZC0wYjc2LTQ1NzAtOGE0Yi02N2IwMTBhNzY2ZDJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo5j0sXWaV0wuc6/07sz1SIQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+V18Y1zY3kOyJFMd+RfiwLryIpRZk618v25/7PFZ162kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI5MfraEAmMOK/pIt/fOuHwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIO6cSQ1FtqMNJIC+Q46aSxc9LEX1Ulo5kGAetgO1QrC3ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQUwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNjODFmNmEzLTE5YWItNGRjNi05ZjA2LTc1ODAyNGQyOWViZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU2NjNiNjgwLTUzMzQtNGVjMS04MjBlLWM4ZDQzMDIwZDUwNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD5XXxjXNjeQ7IkUx35F+LAuvIilFmTrXy/bn/s8VnXraJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg34meyEJqCX1e07bwuJo4tqd/dFvoNRnajOE55BgWtTCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggcJAiFWO8YqSgFnBtC3L6HsJ0sCbDaFoSaUb9W4N2PeJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHxqHc9HZO9Q1IRqnM1cE36vYMqp+lfdPpW9ptYG89uKlfMTg8lkevXLH2wqSB3CzFILPVkUDDRNGI0BBe4B4+U=</c2pa:manifest></metadata>  </svg>
+  <span class="wm-name">naenalie</span>
+</a>
+
+<script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

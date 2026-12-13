@@ -1,6 +1,6 @@
-import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=6';
-import { buildScene, RULESETS } from './grow.js?v=6';
-import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=6';
+import { readSentence, SAMPLE_SENTENCES } from './reader.js?v=7';
+import { buildScene, RULESETS } from './grow.js?v=7';
+import { Grid, drawFrame, paint, timeline, stageAt } from './render.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('stage');
@@ -65,7 +65,7 @@ function renderChain() {
     b.className = 'badge' + (s.skip ? ' skip' : '');
     b.setAttribute('role', 'tab');
     b.dataset.i = i;
-    b.title = s.skip ? `${s.title.toLowerCase()} · not in this garden` : `jump to ${s.title.toLowerCase()}`;
+    b.title = s.skip ? `${s.title.toLowerCase()} · tidak ada di kebun ini` : `lompat ke ${s.title.toLowerCase()}`;
     b.disabled = s.skip;
     b.innerHTML = `<span class="badge-ring"><svg aria-hidden="true"><use href="#s-${s.key}"/></svg>${String(i + 1).padStart(2, '0')}</span><span class="badge-name">${s.title.toLowerCase()}</span>`;
     b.addEventListener('click', () => { state.T = state.tl.starts[i] + 0.01; state.stage = -1; });
@@ -89,12 +89,17 @@ function updateStageUI(cur) {
   $('caption').classList.toggle('flip', cur % 2 === 1);
 }
 
+const ID = {
+  day: 'siang', night: 'malam', dusk: 'senja', rain: 'hujan', wind: 'berangin',
+  joy: 'gembira', love: 'cinta', sad: 'sedih', angry: 'marah', calm: 'tenang',
+  whorl: 'pusaran', leader: 'menjulang', bush: 'semak',
+};
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function renderReadings(g) {
   const ul = $('readings');
   if (!g.hits.length) {
-    ul.innerHTML = `<li class="none">No garden words this time, so the seed chose the sky, the mood and the visitors by itself.</li>`;
+    ul.innerHTML = `<li class="none">Kali ini tidak ada kata kebun, jadi benihnya memilih langit, suasana dan tamunya sendiri.</li>`;
     return;
   }
   ul.innerHTML = g.hits.slice(0, 8).map((h) => `<li class="cat-${h.cat}"><span class="w">${esc(h.word)}</span><span class="e">${esc(h.effect)}</span></li>`).join('');
@@ -103,17 +108,17 @@ function renderReadings(g) {
 function renderGenome(sc) {
   const g = sc.genome;
   const rows = [
-    ['name', `<dd class="name">${esc(g.name)}</dd>`],
-    ['seed', `<dd>${g.seedHex}</dd>`],
-    ['sky', `<dd>${g.time}${g.weather !== 'clear' ? ', ' + g.weather : ''}</dd>`],
-    ['mood', `<dd>${g.mood}</dd>`],
-    ['shape', `<dd>${sc.lsys.ruleset.name}, ${Math.round(g.spread)}° fork</dd>`],
-    ['buds', `<dd>${sc.lsys.tips}</dd>`],
+    ['nama', `<dd class="name">${esc(g.name)}</dd>`],
+    ['benih', `<dd>${g.seedHex}</dd>`],
+    ['langit', `<dd>${ID[g.time]}${g.weather !== 'clear' ? ', ' + ID[g.weather] : ''}</dd>`],
+    ['suasana', `<dd>${ID[g.mood]}</dd>`],
+    ['bentuk', `<dd>${ID[sc.lsys.ruleset.name] || sc.lsys.ruleset.name}, cabang ${Math.round(g.spread)}°</dd>`],
+    ['tunas', `<dd>${sc.lsys.tips}</dd>`],
   ];
   $('genome').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt>${v}`).join('');
   $('lsIter').textContent = sc.genome.iterations;
   const stamp = document.getElementById('stampText');
-  if (stamp) stamp.textContent = `${g.name.toUpperCase()} · SEED ${g.seedHex} · `;
+  if (stamp) stamp.textContent = `${g.name.toUpperCase()} · BENIH ${g.seedHex} · `;
   $('lsRule').textContent = `X → ${sc.lsys.ruleset.main}`;
   $('lsSteps').innerHTML = sc.lsys.steps.map((s) => `<li>${esc(s)}</li>`).join('');
 }
@@ -137,7 +142,7 @@ function frame(now) {
   const cur = stageAt(sc, state.tl, state.T);
   if (cur !== state.stage) { state.stage = cur; updateStageUI(cur); }
   const deg = (((yaw * 180) / Math.PI) % 360 + 360) % 360;
-  $('hud').textContent = `turn ${deg.toFixed(1)}°   glyphs ${drawn.toLocaleString('en')}   seed ${sc.genome.seedHex}`;
+  $('hud').textContent = `putaran ${deg.toFixed(1)}°   huruf ${drawn.toLocaleString('id')}   benih ${sc.genome.seedHex}`;
   if (state.recording && state.T > state.tl.end + 1.6) stopRecording();
 }
 
@@ -147,7 +152,7 @@ function togglePause() {
   const b = $('pauseBtn');
   b.setAttribute('aria-pressed', String(state.paused));
   b.querySelector('use').setAttribute('href', state.paused ? '#i-play' : '#i-pause');
-  b.querySelector('.cut-in > span').textContent = state.paused ? 'Play' : 'Pause';
+  b.querySelector('.cut-in > span').textContent = state.paused ? 'Putar' : 'Jeda';
 }
 
 let toastTimer;
@@ -190,22 +195,22 @@ $('randomBtn').addEventListener('click', () => {
 $('pauseBtn').addEventListener('click', togglePause);
 $('replayBtn').addEventListener('click', () => { state.T = 0; state.stage = -1; if (state.paused) togglePause(); });
 $('pngBtn').addEventListener('click', () => {
-  canvas.toBlob((b) => { if (b) { download(b, fileBase() + '.png'); toast('Saved the picture'); } }, 'image/png');
+  canvas.toBlob((b) => { if (b) { download(b, fileBase() + '.png'); toast('Gambar tersimpan'); } }, 'image/png');
 });
 $('txtBtn').addEventListener('click', async () => {
   const txt = state.grid.toText() + '\n';
   try {
     await navigator.clipboard.writeText(txt);
-    toast('Copied as plain text');
+    toast('Tersalin sebagai teks');
   } catch {
     download(new Blob([txt], { type: 'text/plain' }), fileBase() + '.txt');
-    toast('Saved as a .txt file');
+    toast('Tersimpan sebagai file .txt');
   }
 });
 $('linkBtn').addEventListener('click', async () => {
   const url = location.href.split('#')[0] + '#' + encodeURIComponent(state.scene.genome.text);
-  try { await navigator.clipboard.writeText(url); toast('Link copied, it grows the same garden'); }
-  catch { prompt('Copy this link', url); }
+  try { await navigator.clipboard.writeText(url); toast('Tautan tersalin, kebunnya akan tumbuh sama persis'); }
+  catch { prompt('Salin tautan ini', url); }
 });
 
 function pickMime() {
@@ -214,7 +219,7 @@ function pickMime() {
 }
 $('recBtn').addEventListener('click', () => {
   if (state.recording) { stopRecording(); return; }
-  if (!window.MediaRecorder || !canvas.captureStream) { toast('This browser cannot record video'); return; }
+  if (!window.MediaRecorder || !canvas.captureStream) { toast('Browser ini tidak bisa merekam video'); return; }
   const mime = pickMime();
   const stream = canvas.captureStream(30);
   const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6e6 } : undefined);
@@ -223,21 +228,21 @@ $('recBtn').addEventListener('click', () => {
   rec.onstop = () => {
     const type = rec.mimeType || mime || 'video/webm';
     download(new Blob(chunks, { type }), fileBase() + (type.includes('mp4') ? '.mp4' : '.webm'));
-    toast('Saved the video');
+    toast('Video tersimpan');
   };
   state.T = 0; state.stage = -1;
   if (state.paused) togglePause();
   rec.start(500);
   state.recording = rec;
   $('recBtn').classList.add('busy');
-  $('recBtn').querySelector('.cut-in > span').textContent = 'Stop';
-  toast('Recording the whole growth');
+  $('recBtn').querySelector('.cut-in > span').textContent = 'Berhenti';
+  toast('Merekam seluruh pertumbuhan');
 });
 function stopRecording() {
   const rec = state.recording;
   state.recording = null;
   $('recBtn').classList.remove('busy');
-  $('recBtn').querySelector('.cut-in > span').textContent = 'Record';
+  $('recBtn').querySelector('.cut-in > span').textContent = 'Rekam';
   if (rec && rec.state !== 'inactive') rec.stop();
 }
 
