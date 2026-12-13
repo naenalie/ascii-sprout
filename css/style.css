@@ -116,7 +116,7 @@ svg { stroke: var(--ink); fill: none; stroke-width: 2.2; stroke-linecap: round; 
   gap: 32px 40px; align-items: start;
 }
 .plant-card { grid-area: plant; }
-.plot-wrap { grid-area: plot; }
+.plot-wrap { grid-area: plot; min-width: 0; }
 .read-card { grid-area: read; }
 
 /* ---------- paper card ---------- */
@@ -393,7 +393,7 @@ textarea.lined::placeholder { color: rgba(43, 34, 54, .42); }
 
 /* ---------- small screens ---------- */
 @media (max-width: 1000px) {
-  .layout { grid-template-columns: 1fr; grid-template-areas: 'plot' 'plant' 'read'; gap: 32px; padding: 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'plot' 'plant' 'read'; gap: 32px; padding: 16px; }
   .how-grid { grid-template-columns: 1fr; gap: 20px; }
   .how { margin: 24px 16px 48px; }
 }
@@ -403,7 +403,7 @@ textarea.lined::placeholder { color: rgba(43, 34, 54, .42); }
   .brand-name { font-size: 30px; }
   .pouch { min-width: 88px; font-size: 22px; }
   .top-links { width: 100%; margin-left: 0; justify-content: flex-start; }
-  .chain { margin: 0 0 -16px; min-height: 76px; overflow-x: auto; justify-content: flex-start; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  .chain { margin: 0 0 -2px; min-height: 76px; overflow-x: auto; justify-content: flex-start; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
   .chain::-webkit-scrollbar { display: none; }
   .badge { flex: 0 0 52px; }
   .badge-ring { width: 40px; height: 40px; font-size: 13px; }
