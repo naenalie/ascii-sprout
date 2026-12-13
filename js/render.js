@@ -4,7 +4,7 @@
 // it with a fixed lamp and pick a glyph from its family's ramp by how
 // bright it is. The grid is then painted to a canvas, or read as text.
 
-import { COLORS, COLOR_IDS, KINDS, ANIM } from './grow.js?v=2';
+import { COLORS, COLOR_IDS, KINDS, ANIM } from './grow.js?v=3';
 
 export const BG = '#121436';
 const LEVELS = [0.42, 0.6, 0.78, 0.92, 1.0]; // mix with background
@@ -57,6 +57,15 @@ export class Grid {
       const i = row * this.cols + c;
       if (str[j] === ' ') continue;
       this.z[i] = -1; this.ch[i] = str.charCodeAt(j); this.key[i] = k;
+    }
+  }
+  // blank a box so a label reads cleanly over the scene
+  wipe(col, row, w, h) {
+    for (let r = Math.max(0, row); r < Math.min(this.rows, row + h); r++) {
+      for (let c = Math.max(0, col); c < Math.min(this.cols, col + w); c++) {
+        const i = r * this.cols + c;
+        this.z[i] = -1; this.ch[i] = 0;
+      }
     }
   }
   toText() {
@@ -311,6 +320,9 @@ function drawName(scene, tl, grid, view) {
   const row = rows - 4;
   const col0 = Math.floor((cols - big.length) / 2);
   const cyc = [YELLOW, ORANGE, RED, LETTUCE, CREAM];
+  const sentW = Math.min(cols - 4, scene.genome.text.length + 2);
+  const boxW = Math.max(big.length, sentW) + 4;
+  grid.wipe(Math.floor((cols - boxW) / 2), row - 1, boxW, 4);
   for (let j = 0; j < shown; j++) {
     const ch = big[j];
     if (ch === ' ') continue;
